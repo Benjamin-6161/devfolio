@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import {useEffect} from "react";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 
 /*UTILS*/
 import FadeInSection from "./utils/FadeInSection.jsx"
