@@ -1,0 +1,75 @@
+/* ════════════════════════════════════════════
+   ImageZoom.css
+   ════════════════════════════════════════════ */
+
+/* ── Trigger: the image in its normal position ── */
+.iz-trigger {
+  cursor: zoom-in;
+  transition: opacity 0.2s ease;
+}
+
+.iz-trigger:hover {
+  opacity: 0.88;
+}
+
+/* ── Fullscreen overlay ── */
+.iz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  animation: iz-fade-in 0.18s ease forwards;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+@keyframes iz-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Zoomed image ── */
+.iz-zoomed {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 0 60px rgba(123, 97, 255, 0.25);
+  animation: iz-scale-in 0.2s ease forwards;
+  cursor: default;
+}
+
+@keyframes iz-scale-in {
+  from { transform: scale(0.93); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ── Close button ── */
+.iz-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.2rem;
+  background: transparent;
+  border: 1px solid rgba(200, 200, 200, 0.3);
+  color: #c8c8c8;
+  font-size: 1.1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  z-index: 10000;
+}
+
+.iz-close:hover {
+  border-color: #7b61ff;
+  color: #7b61ff;
+  background: rgba(123, 97, 255, 0.1);
+}
