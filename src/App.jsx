@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import {useEffect} from "react";
+import { Analytics } from "@vercel/analytics/next"
 
 /*UTILS*/
 import FadeInSection from "./utils/FadeInSection.jsx"
@@ -31,6 +32,7 @@ function RootLayout() {
   return (
     <>
       <div className = "page">
+        <Analytics/>
         <div className="main">
           <Socials/>
           <Name/>
